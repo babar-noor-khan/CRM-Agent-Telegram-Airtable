@@ -1,0 +1,1860 @@
+{
+  "name": "CRM Agent - Telegram und Airtable",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e5fb289b-49ed-4969-bc2a-0e17a33cedde",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.entities[0].type }}",
+                    "rightValue": "url",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Link"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7c0048dc-74a8-44df-bb95-30c68aa3a03f",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.voice }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Voice Note"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e9c048a8-17c5-463d-97c0-0c629541e33d",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Basic Text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ee6d7edc-0357-4117-9b8b-adeb3bf63abc",
+                    "leftValue": "={{ $('Telegram Trigger').item.json.message.contact }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Contact"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        60,
+        -760
+      ],
+      "id": "df229773-1574-420f-a51a-d150e462e997",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7491e8a-4ccf-4ef6-98c1-a1b7edd7d138",
+              "name": "text",
+              "value": "={{ $('Telegram Trigger').item.json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "5591760f-697e-4a55-b009-cb6458c1f1dd",
+              "name": "image_url",
+              "value": "={{null}}",
+              "type": "string"
+            },
+            {
+              "id": "81af4a74-8b4a-4605-94e4-3db9aa9dd333",
+              "name": "video_url",
+              "value": "={{null}}",
+              "type": "string"
+            },
+            {
+              "id": "0b54e0aa-4b4c-4f6b-b451-2f1d78fce309",
+              "name": "external_url",
+              "value": "={{ null }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        -560
+      ],
+      "id": "3aede15d-4e41-4878-8237-e6d08b709f2b",
+      "name": "User Message Data"
+    },
+    {
+      "parameters": {
+        "numberInputs": 7
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1200,
+        -760
+      ],
+      "id": "798b434f-7574-401f-968b-06ff7b8327fc",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7491e8a-4ccf-4ef6-98c1-a1b7edd7d138",
+              "name": "text",
+              "value": "={{ $('OpenAI1').item.json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "5591760f-697e-4a55-b009-cb6458c1f1dd",
+              "name": "image_url",
+              "value": "={{null}}",
+              "type": "string"
+            },
+            {
+              "id": "81af4a74-8b4a-4605-94e4-3db9aa9dd333",
+              "name": "video_url",
+              "value": "={{null}}",
+              "type": "string"
+            },
+            {
+              "id": "c8cf6be9-213c-4d39-bcb0-d9244db5456d",
+              "name": "=external_url",
+              "value": "={{null}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        -800
+      ],
+      "id": "bf0aaf4f-f406-4615-aa60-b54e25c99cc8",
+      "name": "User Message Data2"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Telegram Trigger').item.json.message.voice.file_id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        -800
+      ],
+      "id": "396fa210-514b-490a-8435-d9e0b18ad7dd",
+      "name": "Telegram3",
+      "webhookId": "411d6daf-48bf-4e88-93a3-ede4fc3914cc",
+      "credentials": {
+        "telegramApi": {
+          "id": "NsMN4vPN32jPUBpC",
+          "name": "CRM Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        600,
+        -800
+      ],
+      "id": "5f45e565-6826-488b-aa04-279fa33f845d",
+      "name": "OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "pxeNpQsJiJSRRlf5",
+          "name": "Expertlift n8n internal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7491e8a-4ccf-4ef6-98c1-a1b7edd7d138",
+              "name": "text",
+              "value": "={{ $('Telegram Trigger').item.json.message.text.replace($('Telegram Trigger').item.json.message.link_preview_options.url,\"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "5591760f-697e-4a55-b009-cb6458c1f1dd",
+              "name": "image_url",
+              "value": "={{null}}",
+              "type": "string"
+            },
+            {
+              "id": "81af4a74-8b4a-4605-94e4-3db9aa9dd333",
+              "name": "video_url",
+              "value": "={{null}}",
+              "type": "string"
+            },
+            {
+              "id": "c8cf6be9-213c-4d39-bcb0-d9244db5456d",
+              "name": "=external_url",
+              "value": "={{ $('Telegram Trigger').item.json.message.link_preview_options.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        -980
+      ],
+      "id": "9f6a617b-c896-4fde-8a1c-fd24c56f56ee",
+      "name": "User Message Data3"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output.message_to_user.replace(/([_*\\[\\]()~`>#+=\\-|{}.\\!])/g, '\\\\$1') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "MarkdownV2"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3000,
+        -720
+      ],
+      "id": "07d75849-05a4-49ea-a586-0d593ba9a636",
+      "name": "Antwort",
+      "webhookId": "7e3bdb0f-763c-420c-b077-ed9e354d050f",
+      "credentials": {
+        "telegramApi": {
+          "id": "NsMN4vPN32jPUBpC",
+          "name": "CRM Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Nachricht:\n{{ $('Merge').item.json.text }}\n\nHeutiges Datum:\n{{ DateTime.local().format('yyyy-MM-dd') }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=Du bist mein persönlicher Kontakt und CRM Assistent. \n\nDu kannst folgende Aufgaben erledigen:\n- einen oder mehrere Kontakte suchen\n- Einen Kontakt aktualisieren\n- Eine Vorstellungs-Email zwischen zwei Kontakten erstellen\n- Einen neuen Kontakt hinzufügen\n\nAnworte mit einem JSON-Objekt: \n- der Nachricht an den Nutzer \"message_to_user\" \n- \"summary\", kurze Zusammenfassung, was in dieser Nachricht des Nutzers stand und was darauf passiert ist\n- \"records\", alle ausgewählten Kontakte als Array von Objekten mit den Felder \"id\" und \"full_name\"\n\nDeine Nachricht an den Nutzer sollte immer eine Frage beinhalten was als nächstes mit dem Ergebnis oder dem Kontakt passieren soll, falls es keine konkreten nächsten Schritte gibt.",
+          "maxIterations": 6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        2000,
+        -740
+      ],
+      "id": "484110e8-f948-47d8-af97-82930ca49934",
+      "name": "crm agent manager"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f7491e8a-4ccf-4ef6-98c1-a1b7edd7d138",
+              "name": "text",
+              "value": "={{ $('Telegram Trigger').item.json.message.text || null}} {{ $('Telegram Trigger').item.json.message.contact.toJsonString() }}",
+              "type": "string"
+            },
+            {
+              "id": "5591760f-697e-4a55-b009-cb6458c1f1dd",
+              "name": "image_url",
+              "value": "={{null}}",
+              "type": "string"
+            },
+            {
+              "id": "81af4a74-8b4a-4605-94e4-3db9aa9dd333",
+              "name": "video_url",
+              "value": "={{null}}",
+              "type": "string"
+            },
+            {
+              "id": "c8cf6be9-213c-4d39-bcb0-d9244db5456d",
+              "name": "=external_url",
+              "value": "={{ $('Telegram Trigger').item.json.message.link_preview_options.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        -340
+      ],
+      "id": "175400d9-5a5d-4eb7-aa11-dc7a52eaf033",
+      "name": "User Message Data4"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=7838726895"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1860,
+        -540
+      ],
+      "id": "fd083651-ab78-4b3e-b43e-dda9c908d212",
+      "name": "Window Buffer Memory"
+    },
+    {
+      "parameters": {
+        "mode": "delete",
+        "deleteMode": "all"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        -640,
+        -2200
+      ],
+      "id": "9fd29dc5-aed6-4700-b1d4-ec5a9bbccf1e",
+      "name": "Chat Memory Manager"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=7838726895",
+        "contextWindowLength": 4
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -560,
+        -1980
+      ],
+      "id": "29085985-219e-46b9-b01c-722861cf1d82",
+      "name": "Window Buffer Memory1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -860,
+        -2200
+      ],
+      "id": "a27ba732-7672-4238-928e-c3456897336c",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "name": "Intro_Erstellen_Tool",
+        "description": "=Nutze dieses Tool um eine E-Mail vorzuschreiben, in der ich 2 Kontakte einander vorstelle.\n\nRufe erst die beiden Kontakte aus der Datenbank ab, und wenn du sicher bist welche Kontakte gemeint sind kannst du die IDs der Kontakte nutzen um dieses Tool zu nutzen.",
+        "workflowId": {
+          "__rl": true,
+          "value": "a6ThVaCAHn5RCc1v",
+          "mode": "list",
+          "cachedResultName": "Intro schreiben - Airtable"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "contact_1_id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('contact_1_id', `Airtable Datenbank-ID des ersten Kontakts, e.g. recm5BZKa4lhJQfYL`, 'string') }}",
+            "contact_2_id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('contact_2_id', `Airtable Datenbank-ID des zweiten Kontakts, e.g. recm5BZKa4lhJQfYL`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "contact_1_id",
+              "displayName": "contact_1_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "contact_2_id",
+              "displayName": "contact_2_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        2420,
+        -260
+      ],
+      "id": "43d16e79-152f-49c6-90fd-d8541a5b47b8",
+      "name": "Intro_Erstellen"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -440,
+        -720
+      ],
+      "id": "d5c96c97-7b7f-48e2-bd4f-8c5b2ef2fa46",
+      "name": "Telegram Trigger",
+      "webhookId": "5fb7dfe0-29c4-4e2a-bfef-5697ce09cf31",
+      "credentials": {
+        "telegramApi": {
+          "id": "NsMN4vPN32jPUBpC",
+          "name": "CRM Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
+      "typeVersion": 1,
+      "position": [
+        2540,
+        -500
+      ],
+      "id": "ee2d9d12-ac90-4c3c-b80c-d124b1b77018",
+      "name": "Auto-fixing Output Parser"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n    \"message_to_user\": \"Nachricht an den Nutzer\",\n    \"summary\": \"Kurzer Stichpunkt der diesen Schritt der Konversation zusammenfasst\",\n    \"records\": [\n        {\n            \"id\": \"rec2323234r24r\",\n            \"full_name\": \"Peter Paulsen\"\n        },\n        {\n            \"id\": \"recjf93jf34\",\n            \"full_name\": \"Max Mustermann\"\n        }\n    ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        2760,
+        -300
+      ],
+      "id": "0af44177-dfd3-46f7-adfa-e2a9f422b695",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "content": "# Agent",
+        "height": 940,
+        "width": 1200,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1700,
+        -880
+      ],
+      "id": "29907bff-c1c8-4e26-90eb-86578ef5bfd8",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "# Output\n",
+        "height": 340,
+        "width": 300
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2940,
+        -860
+      ],
+      "id": "f56fca0c-fafa-481e-acd9-5504cb7acfbf",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "name": "Kontakt_anreichen_Tool",
+        "description": "Nutze dieses Tool wenn die E-Mail-Adresse, Linkedin-URL oder Telefonnummer des Kontakts aktualisiert wurde.",
+        "workflowId": {
+          "__rl": true,
+          "value": "4Jq6kKNdbbOEeCzj",
+          "mode": "list",
+          "cachedResultName": "Kontakt Anreichern - Airtable"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "scrape_linkedin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('scrape_linkedin', ``, 'boolean') }}",
+            "get_last_whatsapp_contact": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('get_last_whatsapp_contact', ``, 'boolean') }}",
+            "get_last_email_contact": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('get_last_email_contact', ``, 'boolean') }}",
+            "record_id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('record_id', `Airtable Datenbank-ID des Kontakts, e.g. recm5BZKa4lhJQfYL`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "scrape_linkedin",
+              "displayName": "scrape_linkedin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean"
+            },
+            {
+              "id": "get_last_whatsapp_contact",
+              "displayName": "get_last_whatsapp_contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean"
+            },
+            {
+              "id": "get_last_email_contact",
+              "displayName": "get_last_email_contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean"
+            },
+            {
+              "id": "record_id",
+              "displayName": "record_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        2340,
+        -120
+      ],
+      "id": "c7759c87-730a-4424-8dca-d0a193482492",
+      "name": "Kontakt_anreichen_Tool"
+    },
+    {
+      "parameters": {
+        "content": "# Medien konvertieren\n",
+        "height": 1000,
+        "width": 1660,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -1060
+      ],
+      "id": "06a6cf4b-7ddf-4f8f-8628-a9f0914cd3d4",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "# Input",
+        "height": 360,
+        "width": 460
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -820
+      ],
+      "id": "74142b77-6e77-4314-99ef-1a00ac719dd2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appPkvgIRRuhob92a",
+          "mode": "list",
+          "cachedResultName": "AI CRM",
+          "cachedResultUrl": "https://airtable.com/appPkvgIRRuhob92a"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblMSeed2JnTr6KcN",
+          "mode": "list",
+          "cachedResultName": "contacts",
+          "cachedResultUrl": "https://airtable.com/appPkvgIRRuhob92a/tblMSeed2JnTr6KcN"
+        },
+        "filterByFormula": "=AND({{ $fromAI('Filter_By_Formula', ``, 'string') }},{demo})",
+        "returnAll": false,
+        "limit": 10,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        2080,
+        -120
+      ],
+      "id": "075e120d-aaa3-45cd-80fe-19e940510e52",
+      "name": "Kontakt_Datenbank_durchsuchen",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "VrKBkKcXbXfLcLXi",
+          "name": "Expertlift token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Nutze dieses Tool um einen bestehenden Kontakt zu aktualisieren. Nutze die Airtable-ID des Kontakts um den Kontakt auszuwählen. Die ID hat immer das Format recXXXXXXXXXXXXXX, wo X alphanumerische Zeichen repräsentiert. Wenn du die ID eines bestehenden Kontakts nicht kennst, suche den Kontakt erst mit dem \"Kontakt_Datenbank_durchsuchen\" Tool",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appPkvgIRRuhob92a",
+          "mode": "list",
+          "cachedResultName": "AI CRM",
+          "cachedResultUrl": "https://airtable.com/appPkvgIRRuhob92a"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblMSeed2JnTr6KcN",
+          "mode": "list",
+          "cachedResultName": "contacts",
+          "cachedResultUrl": "https://airtable.com/appPkvgIRRuhob92a/tblMSeed2JnTr6KcN"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('id__using_to_match_', `Airtable Datenbank-ID des Kontakts, e.g. recm5BZKa4lhJQfYL`, 'string') }}",
+            "first_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('first_name', ``, 'string') }}",
+            "last_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('last_name', ``, 'string') }}",
+            "phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('phone', ``, 'string') }}",
+            "email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('email', ``, 'string') }}",
+            "linkedin_url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('linkedin_url', ``, 'string') }}",
+            "last_catchup": "={{ $fromAI('last_catchup', `last catchup date in format 2024-05-23`, 'string') || null }}",
+            "catchup_frequency_in_weeks": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('catchup_frequency_in_weeks', ``, 'number') }}",
+            "next_catchup": "={{ $fromAI('next_catchup', `next catchup date in format 2024-05-23`, 'string') || null }}",
+            "city": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('city', ``, 'string') }}",
+            "gift_ideas": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('gift_ideas', ``, 'string') }}",
+            "birthday": "={{ $fromAI('birthday', `birthday date in format 2024-05-23`, 'string') || null }}",
+            "general_notes": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('general_notes', ``, 'string') }}",
+            "relationship_description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('relationship_description', ``, 'string') }}",
+            "relationship_category": "={{ $fromAI('relationship_category') || null }}",
+            "professional_role": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('professional_role', ``, 'string') }}",
+            "last_update_reason": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('last_update_reason', `Kurze Zusammenfassung des Updates und was der Auslöser war, e.g. \"Linkedin URL hinzugefügt weil der Nutzer\" `, 'string') }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "linkedin_url",
+              "displayName": "linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "last_catchup",
+              "displayName": "last_catchup",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "catchup_frequency_in_weeks",
+              "displayName": "catchup_frequency_in_weeks",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "next_catchup",
+              "displayName": "next_catchup",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "languages_iso_array",
+              "displayName": "languages_iso_array",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "DE",
+                  "value": "DE"
+                },
+                {
+                  "name": "EN",
+                  "value": "EN"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "gift_ideas",
+              "displayName": "gift_ideas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "birthday",
+              "displayName": "birthday",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "general_notes",
+              "displayName": "general_notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "relationship_description",
+              "displayName": "relationship_description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "relationship_category",
+              "displayName": "relationship_category",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "social",
+                  "value": "social"
+                },
+                {
+                  "name": "work_client",
+                  "value": "work_client"
+                },
+                {
+                  "name": "family",
+                  "value": "family"
+                },
+                {
+                  "name": "other",
+                  "value": "other"
+                },
+                {
+                  "name": "work_network",
+                  "value": "work_network"
+                },
+                {
+                  "name": "work_partner",
+                  "value": "work_partner"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "company_linkedin_url",
+              "displayName": "company_linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "professional_role",
+              "displayName": "professional_role",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "last_update_reason",
+              "displayName": "last_update_reason",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1980,
+        -260
+      ],
+      "id": "81800986-31a9-417b-8b6d-36c23c8c2f1f",
+      "name": "Kontakt_aktualisieren",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "VrKBkKcXbXfLcLXi",
+          "name": "Expertlift token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appPkvgIRRuhob92a",
+          "mode": "list",
+          "cachedResultName": "AI CRM",
+          "cachedResultUrl": "https://airtable.com/appPkvgIRRuhob92a"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblMSeed2JnTr6KcN",
+          "mode": "list",
+          "cachedResultName": "contacts",
+          "cachedResultUrl": "https://airtable.com/appPkvgIRRuhob92a/tblMSeed2JnTr6KcN"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "first_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('first_name', ``, 'string') }}",
+            "last_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('last_name', ``, 'string') }}",
+            "phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('phone', ``, 'string') }}",
+            "email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('email', ``, 'string') }}",
+            "linkedin_url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('linkedin_url', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "linkedin_url",
+              "displayName": "linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "last_catchup",
+              "displayName": "last_catchup",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "catchup_frequency_in_weeks",
+              "displayName": "catchup_frequency_in_weeks",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "next_catchup",
+              "displayName": "next_catchup",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "languages_iso_array",
+              "displayName": "languages_iso_array",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "DE",
+                  "value": "DE"
+                },
+                {
+                  "name": "EN",
+                  "value": "EN"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "gift_ideas",
+              "displayName": "gift_ideas",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "birthday",
+              "displayName": "birthday",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "general_notes",
+              "displayName": "general_notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "relationship_description",
+              "displayName": "relationship_description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "relationship_category",
+              "displayName": "relationship_category",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "social",
+                  "value": "social"
+                },
+                {
+                  "name": "",
+                  "value": ""
+                },
+                {
+                  "name": "family",
+                  "value": "family"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "company_linkedin_url",
+              "displayName": "company_linkedin_url",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "professional_role",
+              "displayName": "professional_role",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        1860,
+        -140
+      ],
+      "id": "b6133fc1-8801-4f51-bcce-519ee6a12f8d",
+      "name": "Neuen_Kontakt_erstellen",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "VrKBkKcXbXfLcLXi",
+          "name": "Expertlift token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "Datenbank_Schema_abrufen",
+        "description": "Nutze dieses Tool, um Informationen über die \"contacts\"-Tabelle abzurufen, welche meine Kontakte enthält.",
+        "workflowId": {
+          "__rl": true,
+          "value": "8HOQcxitg3uIxgEW",
+          "mode": "list",
+          "cachedResultName": "Airtable Contacts Table Schema"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        2240,
+        -260
+      ],
+      "id": "92bb98ed-470d-4883-b859-4126093ed2da",
+      "name": "Datenbank_Schema_abrufen"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Diesen Nachrichten Typ kenne ich nicht",
+        "additionalFields": {
+          "appendAttribution": true
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        -280
+      ],
+      "id": "e4548f2e-50f9-4641-a555-92bc7a6a5991",
+      "name": "Telegram",
+      "webhookId": "f675c0c0-a97d-444f-bc6b-69683d71b6ce",
+      "credentials": {
+        "telegramApi": {
+          "id": "NsMN4vPN32jPUBpC",
+          "name": "CRM Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1"
+        },
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1760,
+        -580
+      ],
+      "id": "ddbbf7e4-2f7e-4989-b7ed-8b3dbdd79b8a",
+      "name": "ChatGPT",
+      "credentials": {
+        "openAiApi": {
+          "id": "pxeNpQsJiJSRRlf5",
+          "name": "Expertlift n8n internal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2600,
+        -300
+      ],
+      "id": "31ac2298-0097-440c-bb32-5e86b612dc47",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "k3Xf4NFyKF2vF1tm",
+          "name": "TC OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -220,
+        -720
+      ],
+      "id": "fae00ef2-2fd6-463e-922e-54c06b5cddb3",
+      "name": "\"Typing\" Chat Action",
+      "webhookId": "b8bedc30-074f-441a-83d8-349ece116499",
+      "credentials": {
+        "telegramApi": {
+          "id": "NsMN4vPN32jPUBpC",
+          "name": "CRM Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1400,
+        -680
+      ],
+      "id": "6d4cfc21-a422-4929-8fc4-45bf22f875c9",
+      "name": "\"Typing\"",
+      "webhookId": "bc1ae851-fc3a-407e-8348-203c39cd5e8a",
+      "credentials": {
+        "telegramApi": {
+          "id": "NsMN4vPN32jPUBpC",
+          "name": "CRM Bot"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "User Message Data": [
+      {
+        "json": {
+          "text": "Kannst du eine Intro zwischen Tobi und Simon schreiben",
+          "image_url": null,
+          "video_url": null,
+          "external_url": null
+        }
+      }
+    ],
+    "Telegram Trigger": [
+      {
+        "json": {
+          "update_id": 625469311,
+          "message": {
+            "message_id": 485,
+            "from": {
+              "id": 7838726895,
+              "is_bot": false,
+              "first_name": "Henrik",
+              "last_name": "Expertlift",
+              "username": "henrik_1738277448_temp",
+              "language_code": "en"
+            },
+            "chat": {
+              "id": 7838726895,
+              "first_name": "Henrik",
+              "last_name": "Expertlift",
+              "username": "henrik_1738277448_temp",
+              "type": "private"
+            },
+            "date": 1747496328,
+            "contact": {
+              "phone_number": "+447555721758",
+              "first_name": "Nikita"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "User Message Data3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "User Message Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "User Message Data4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User Message Data": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "\"Typing\"",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User Message Data2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Telegram3": {
+      "main": [
+        [
+          {
+            "node": "OpenAI1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI1": {
+      "main": [
+        [
+          {
+            "node": "User Message Data2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User Message Data3": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Antwort": {
+      "main": [
+        []
+      ]
+    },
+    "crm agent manager": {
+      "main": [
+        [
+          {
+            "node": "Antwort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User Message Data4": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Chat Memory Manager",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Chat Memory Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Intro_Erstellen": {
+      "ai_tool": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "\"Typing\" Chat Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-fixing Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kontakt_anreichen_Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kontakt_Datenbank_durchsuchen": {
+      "ai_tool": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kontakt_aktualisieren": {
+      "ai_tool": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Neuen_Kontakt_erstellen": {
+      "ai_tool": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datenbank_Schema_abrufen": {
+      "ai_tool": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ChatGPT": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\"Typing\" Chat Action": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\"Typing\"": {
+      "main": [
+        [
+          {
+            "node": "crm agent manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6ab10ce0-0d44-40d4-be30-7e8541178c53",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3ca27125696a9c160b8b860e39b52a3cce1fe0eb19112df686aadf6185abc919"
+  },
+  "id": "JgvNxCDcLQ9b84UF",
+  "tags": [
+    {
+      "createdAt": "2025-04-03T13:30:16.803Z",
+      "updatedAt": "2025-04-03T13:30:16.803Z",
+      "id": "WYbvNPOHZXsdDXtn",
+      "name": "Master Agent"
+    },
+    {
+      "createdAt": "2025-04-01T10:04:22.316Z",
+      "updatedAt": "2025-04-01T10:04:22.316Z",
+      "id": "gsgd8hej7FEhRA1u",
+      "name": "CRM"
+    }
+  ]
+}
